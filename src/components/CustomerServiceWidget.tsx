@@ -151,9 +151,18 @@ export const CustomerServiceWidget: React.FC = () => {
         }),
       });
 
-      const data = await response.json();
-      if (!response.ok) {
-        throw new Error(data?.error || 'Gagal mendapatkan balasan dari Customer Service.');
+      const rawText = await response.text();
+      let data: { reply?: string; error?: string } = {};
+      try {
+        data = rawText ? JSON.parse(rawText) : {};
+      } catch {
+        data = {};
+      }
+      if (!response.ok || !data.reply) {
+        throw new Error(
+          data?.error ||
+            'Gagal mendapatkan balasan dari Customer Service. Pastikan layanan API & GEMINI_API_KEY aktif.'
+        );
       }
 
       const replyMsg: ChatMessage = {
