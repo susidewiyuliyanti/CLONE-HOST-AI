@@ -8,7 +8,7 @@
     "build": "vite build",
     "start": "node server.ts",
     "preview": "vite preview",
-    "deploy": "vite build && npx wrangler deploy",
+    "deploy": "vite build && npx wrangler deploy -c wrangler.worker.jsonc",
     "clean": "rm -rf dist server.js",
     "lint": "tsc --noEmit"
   },
